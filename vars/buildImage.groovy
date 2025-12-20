@@ -8,7 +8,7 @@ def call() {
         passwordVariable: "PASS"
     )]) {
 
-        sh "echo ${PASS} | docker login -u ${USER} -p --password-stdin"
+        sh "echo ${PASS} | docker login -u ${USER} --password-stdin"
 
         dir('backend') {
             sh "docker bulid -t chumbaj13/backend_app:${DEV_TAG_BACKEND}"            
