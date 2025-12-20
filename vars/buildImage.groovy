@@ -10,14 +10,18 @@ def call() {
 
         sh "echo ${PASS} | docker login -u ${USER} --password-stdin"
 
+        
+
         dir('backend') {
-            sh "docker build -t chumbaj13/backend_app:${DEV_TAG_BACKEND} ."            
+            sh "docker build -t chumbaj13/backend_app:${DEV_TAG_BACKEND} ."
+
+            sh "docker images"      
             sh "docker push chumbaj13/backend_app:${DEV_TAG_BACKEND}"           
         }
 
         dir('frontend') {
             sh "docker build -t chumbaj13/frontend_app:${DEV_TAG_FRONTEND} ."
-            sh "docker push chumbaj13/backend_app:${DEV_TAG_FRONTEND}"
+            sh "docker push chumbaj13/frontend_app:${DEV_TAG_FRONTEND}"
         }
         
     }
