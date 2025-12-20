@@ -20,7 +20,13 @@ def call() {
         }
 
         dir('frontend') {
-            sh "docker build -t chumbaj13/frontend_app:${DEV_TAG_FRONTEND} ."
+         sh """
+            docker build \
+                --build-arg BUILD_API_URL=http://3.127.40.112:5000 \
+                -t chumbaj13/frontend_app:${env.DEV_TAG_FRONTEND} \
+                .
+            """
+
             sh "docker push chumbaj13/frontend_app:${DEV_TAG_FRONTEND}"
         }
         
